@@ -17,6 +17,24 @@
     return fetch(`${API_BASE}${path}`, { ...opts, headers });
   }
 
+  function trackEvent(eventName, meta = "") {
+    try {
+      apiFetch("/api/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: eventName,
+          page: window.location.pathname,
+          referrer: document.referrer || "",
+          meta: String(meta || "").slice(0, 180),
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  trackEvent("page_view");
+
   const scanForm = document.getElementById("scanForm");
   const urlInput = document.getElementById("urlInput");
   const modeSelect = document.getElementById("modeSelect");
@@ -257,6 +275,7 @@
     if (!url) return;
 
     scanBtn.disabled = true;
+    trackEvent("scan_start", url);
     resultsSection.classList.add("hidden");
     progressCard.classList.remove("hidden");
     progressBar.style.width = "6%";
@@ -293,6 +312,7 @@
       if (!activeScanId) return;
       clearError();
       const plan = btn.getAttribute("data-plan") || "standard";
+      trackEvent("checkout_click", `${plan}:${activeScanId}`);
       const origText = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Preparing secure checkout...";
