@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TagProof — 30-Second Tracking-Pixel, CIPA/HIPAA, ADA &amp; GEO Browser Audit</title>
+  <meta name="description" content="Run a real 3-state headless Chromium audit (Cold Load, California Sec-GPC: 1, Reject All + Reload) on any website in 30 seconds. Detect bypassed cookie banners, Meta/TikTok/Clarity leaks, fake ADA overlays, and blocked AI crawlers. One-time $39 evidence PDF &amp; raw HAR pack — zero subscriptions." />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TagProof Browser Forensic Audit",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "39.00",
+      "priceCurrency": "USD"
+    },
+    "description": "On-demand 3-state headless browser HAR audit for CIPA/HIPAA tracking-pixel leaks, CMP load-order race conditions, ADA overlay DOM defects, and AI Search robots.txt readiness."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">TagProof</span>
+        <span class="brand-tag">HAR FORENSICS</span>
+      </a>
+      <nav class="nav">
+        <a href="#how-it-works">How It Works</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark Study</a>
+        <a href="#pricing">One-Time Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Real Headless Chromium &middot; Zero Account Required &middot; No Subscriptions</div>
+        <h1>Does your site still leak Meta, TikTok, or Clarity pixels <em>after "Reject All"</em>?</h1>
+        <p class="lead">
+          Paste any URL. In ~25 seconds, our headless browser runs <strong>Cold Load</strong>, <strong>California <code>Sec-GPC: 1</code></strong>, and <strong>Reject All + Reload</strong> — catching bypassed cookie banners, GTM load-order races, broken ADA overlays, and blocked AI search crawlers.
+        </p>
+
+        <form id="scanForm" class="scan-box">
+          <div class="input-row">
+            <input
+              id="urlInput"
+              type="text"
+              placeholder="https://yourstore.com or https://yourclinic.com/book"
+              autocomplete="off"
+              required
+            />
+            <select id="modeSelect" aria-label="Site profile">
+              <option value="auto">Auto-Detect Site</option>
+              <option value="ecommerce">Shopify / Ecommerce</option>
+              <option value="healthcare">Clinic / Healthcare</option>
+              <option value="general">General Business</option>
+            </select>
+            <button id="scanBtn" type="submit" class="btn btn-primary">Run Free 30s Audit</button>
+          </div>
+          <div class="scan-sub">
+            Free instant risk score &amp; top smoking guns &middot; Full PDF + raw Chrome DevTools <code>.har</code> files unlocked once for <strong>$39</strong>.
+          </div>
+          <div id="errorBox" class="error-box hidden"></div>
+        </form>
+
+        <!-- Live Scan Progress -->
+        <div id="progressCard" class="card progress-card hidden">
+          <div class="progress-head">
+            <span class="pulse-dot"></span>
+            <strong id="progressLabel">Initializing headless browser...</strong>
+            <span id="progressPct" class="mono">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar" style="width: 4%"></div>
+          </div>
+          <div class="progress-steps">
+            <span id="st1">1. AI Bots &amp; DNS</span>
+            <span id="st2">2. Cold Load + ADA DOM</span>
+            <span id="st3">3. CA Sec-GPC: 1</span>
+            <span id="st4">4. Reject All + GTM Race</span>
+          </div>
+        </div>
+
+        <!-- Results Area -->
+        <section id="resultsSection" class="results-section hidden">
+          <!-- Unlocked Banner (shown after payment) -->
+          <div id="unlockedBanner" class="unlocked-banner hidden">
+            <div>
+              <span class="pill green">PAYMENT VERIFIED &middot; FULL EVIDENCE PACK READY</span>
+              <h3>Your Forensic PDF, Raw HARs &amp; Developer Fix Kit Are Unlocked</h3>
+              <p>Import the included <code>cold.har</code>, <code>gpc.har</code>, and <code>reject.har</code> directly into Chrome DevTools to verify every request independently.</p>
+            </div>
+            <a id="downloadBtn" href="#" class="btn btn-emerald">Download Complete ZIP Bundle</a>
+          </div>
+
+          <!-- Free 20% Evidence Hook -->
+          <div class="card result-hero">
+            <div class="result-top">
+              <div>
+                <div class="mono muted" id="resUrl"></div>
+                <h2 id="resHeadline">Audit Results</h2>
+              </div>
+              <div class="score-badge" id="scoreBadge">
+                <div class="score-val" id="resScore">0</div>
+                <div class="score-lbl" id="resTier">SCORE / 100</div>
+              </div>
+            </div>
+
+            <div class="result-grid">
+              <div>
+                <div class="kpi-grid">
+                  <div class="kpi"><div class="kpi-val" id="kpiCold">0</div><div class="kpi-lbl">Cold-Load Trackers</div></div>
+                  <div class="kpi"><div class="kpi-val" id="kpiGpc">0</div><div class="kpi-lbl">Sec-GPC: 1 Leaks</div></div>
+                  <div class="kpi"><div class="kpi-val" id="kpiReject">0</div><div class="kpi-lbl">Post-Reject Leaks</div></div>
+                  <div class="kpi"><div class="kpi-val" id="kpiAda">0</div><div class="kpi-lbl">Unlabeled ADA Buttons</div></div>
+                </div>
+                <div class="meta-pills" id="metaPills"></div>
+                <h3 class="sub-h3">Verified Smoking Guns (Free Preview)</h3>
+                <div id="freeFindingsList" class="findings-list"></div>
+              </div>
+
+              <div class="shot-wrap">
+                <div class="shot-label">LIVE HEADLESS CAPTURE</div>
+                <img id="resScreenshot" src="" alt="Captured page screenshot" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 80% Locked Paywall -->
+          <div id="paywallCard" class="card paywall-card">
+            <div class="blur-preview" aria-hidden="true">
+              <div class="blur-row"><span>[CRITICAL · HAR #14]</span><code>POST https://www.facebook.com/tr/?id=18492038471&amp;ev=PageView&amp;dl=...</code><span>FIRED UNDER GPC</span></div>
+              <div class="blur-row"><span>[CRITICAL · HAR #27]</span><code>POST https://a.clarity.ms/collect (Session Replay payload active after Reject All)</code><span>CONSENT BYPASSED</span></div>
+              <div class="blur-row"><span>[HIGH · GTM RACE]</span><code>&lt;script src="googletagmanager.com/gtm.js?id=GTM-XXXXXX"&gt; loaded #8 before CMP #22</code><span>HEAD FIX SNIPPET</span></div>
+              <div class="blur-row"><span>[HIGH · ADA DOM]</span><code>&lt;button class="cart-drawer-toggle"&gt; missing aria-label (11 selectors mapped)</code><span>WCAG 2.1 AA</span></div>
+              <div class="blur-row"><span>[FIX · CONSENT v2]</span><code>gtag('consent','default',{'ad_storage':'denied','analytics_storage':'denied'})</code><span>READY TO PASTE</span></div>
+            </div>
+
+            <div class="paywall-overlay">
+              <span class="pill red" id="lockedCountPill">80% FULL EVIDENCE &amp; FIX KIT LOCKED</span>
+              <h3>Unlock the Complete PDF Report, Raw <code>.har</code> Files &amp; Fix Code</h3>
+              <p class="muted" id="lockedSummaryText">
+                Get every timestamped tracker URL, raw Chrome DevTools HAR captures, GTM container tag breakdown, exact ADA CSS selectors, and copy-paste developer fixes.
+              </p>
+
+              <div class="tier-grid" id="pricing">
+                <div class="tier-box">
+                  <div class="tier-name">Forensic Evidence Pack</div>
+                  <div class="tier-price">$39 <span>one-time</span></div>
+                  <ul>
+                    <li>Executive Multi-Page PDF Audit Report</li>
+                    <li>Raw <code>cold.har</code>, <code>gpc.har</code> &amp; <code>reject.har</code> files</li>
+                    <li>Full GTM container &amp; ADA CSS selector table</li>
+                    <li>Step-by-step developer fix checklist</li>
+                  </ul>
+                  <button type="button" class="btn btn-primary btn-full checkout-btn" data-plan="standard">
+                    Unlock Evidence Pack — $39
+                  </button>
+                </div>
+
+                <div class="tier-box tier-pro">
+                  <div class="tier-tag">MOST POPULAR FOR AGENCIES &amp; CLINICS</div>
+                  <div class="tier-name">Pro Fix-It Bundle</div>
+                  <div class="tier-price">$79 <span>one-time</span></div>
+                  <ul>
+                    <li>Everything in the $39 Evidence Pack</li>
+                    <li>Custom <strong>GTM Consent Mode v2 JSON</strong> starter config tailored to your detected IDs</li>
+                    <li>Copy-paste <code>&lt;head&gt;</code> load-order &amp; <code>Sec-GPC: 1</code> patch</li>
+                    <li>Robots.txt &amp; AI Search (GEO) fix block</li>
+                  </ul>
+                  <button type="button" class="btn btn-emerald btn-full checkout-btn" data-plan="pro">
+                    Unlock Pro Fix Bundle — $79
+                  </button>
+                </div>
+              </div>
+              <div class="demo-note hidden" id="demoModeNote">
+                Local QA Mode Active: clicking Unlock runs the full server-side PDF + ZIP generator immediately for testing.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how-it-works" class="how-section">
+          <h2>Why cookie banner dashboards miss real leaks</h2>
+          <div class="how-grid">
+            <div class="card">
+              <h3>1. Real 3-State Network Capture</h3>
+              <p>We launch Chromium three separate times — Cold Load, California <code>Sec-GPC: 1</code>, and clicking your actual Reject All button followed by a full reload — recording standard <code>.har</code> evidence files.</p>
+            </div>
+            <div class="card">
+              <h3>2. Script Load-Order &amp; GTM Inspection</h3>
+              <p>We check whether GTM loads before Osano/OneTrust/CookieYes, whether WordPress <code>PixelYourSite</code> hardcodes <code>granted</code>, and what tags hide inside your public <code>gtm.js</code>.</p>
+            </div>
+            <div class="card">
+              <h3>3. ADA Overlays &amp; AI Search (GEO)</h3>
+              <p>We inspect the live DOM behind <code>accessiBe</code>/<code>UserWay</code> for unlabeled buttons and missing image <code>alt</code> attributes, and verify whether <code>robots.txt</code> accidentally blocks <code>GPTBot</code> or <code>PerplexityBot</code>.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Technical Observation Disclaimer:</strong> TagProof performs automated headless browser inspection of publicly accessible web pages only. Zero Protected Health Information (PHI), patient records, or private backend data are accessed or stored. Technical diagnostics are not legal advice; consult qualified privacy or accessibility counsel for legal determinations.</p>
+      <p class="muted">&copy; 2026 TagProof Independent Technical Audit Lab &middot; <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Empirical Benchmark Study</a></p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
