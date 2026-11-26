@@ -1,0 +1,20 @@
+# TagProof — Independent 3-State Browser HAR, Privacy-Pixel, ADA & GEO Audit
+
+> On-demand headless Chromium forensic auditor that tests any public website across three real browser states: Cold Load, California Global Privacy Control (`Sec-GPC: 1`), and Clicking "Reject All" + Reload.
+
+## Core Capabilities
+- Captures reproducible Chrome DevTools `.har` files (`cold.har`, `gpc.har`, `reject.har`).
+- Detects pre-consent and post-reject tracking-pixel leaks (Meta Pixel, TikTok Pixel, Microsoft Clarity, Hotjar, FullStory, GA4, Google Ads, Bing UET, CallRail, Klaviyo).
+- Diagnoses Consent Management Platform (Osano, OneTrust, Cookiebot, CookieYes, Complianz, Shopify Privacy) load-order race conditions (GTM loading before CMP) and WordPress `PixelYourSite` hardcoded `granted` defaults.
+- Audits live DOM behind paid ADA overlays (`accessiBe`, `UserWay`, `AudioEye`) for unlabeled interactive buttons and missing image `alt` attributes.
+- Verifies AI Search (GEO) crawler access in `robots.txt` (`GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) and JSON-LD Schema.
+
+## Pricing
+- Free 30-second risk score, live screenshot & top verified smoking guns (no login required).
+- $39 one-time Forensic Evidence Pack (PDF audit report + raw `.har` files + developer fix checklist).
+- $79 one-time Pro Fix Bundle (adds tailored GTM Consent Mode v2 JSON starter config + `<head>` load-order patch).
+- Zero recurring subscriptions.
+
+## Key Pages
+- [Live 30-Second Scanner](https://audit.hearthscalestudio.com/): Run a free 3-state browser audit on any public URL.
+- [2026 Empirical Benchmark Study (N = 125 US Sites)](https://audit.hearthscalestudio.com/benchmarks/2026-pixel-cmp-ada-audit.html): First-party findings across 72 US medical/aesthetic sites (62.5% pre-consent leaks, 59.7% ignoring Sec-GPC: 1, 77.8% leaking post-Reject, 66.7% paid CMPs bypassed) and 53 US Shopify stores.
