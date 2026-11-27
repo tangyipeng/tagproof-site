@@ -3,10 +3,8 @@
   // use same-origin ("") when running locally on 127.0.0.1 / localhost.
   const host = window.location.hostname;
   const PROD_API_BASE = "https://unwoven-pretender-tidal.ngrok-free.dev";
-  const API_BASE =
-    host === "audit.hearthscalestudio.com"
-      ? PROD_API_BASE
-      : "";
+  const isLocal = host === "127.0.0.1" || host === "localhost" || host === "";
+  const API_BASE = isLocal ? "" : PROD_API_BASE;
 
   const API_HEADERS = {
     "ngrok-skip-browser-warning": "true",
@@ -24,7 +22,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           event: eventName,
-          page: window.location.pathname,
+          page: `${window.location.hostname}${window.location.pathname}`,
           referrer: document.referrer || "",
           meta: String(meta || "").slice(0, 180),
         }),

@@ -92,8 +92,9 @@
   </footer>
   <script>
     (function () {
-      var base = location.hostname === "audit.hearthscalestudio.com" ? "https://unwoven-pretender-tidal.ngrok-free.dev" : "";
-      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ event: "page_view", page: location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://unwoven-pretender-tidal.ngrok-free.dev";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
     })();
   </script>
 </body>
