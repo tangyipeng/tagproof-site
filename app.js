@@ -45,6 +45,9 @@
   const progressBar = document.getElementById("progressBar");
 
   const resultsSection = document.getElementById("resultsSection");
+  const sampleBtn = document.getElementById("sampleBtn");
+  const sampleNoticeBanner = document.getElementById("sampleNoticeBanner");
+  const sampleScanOwnBtn = document.getElementById("sampleScanOwnBtn");
   const unlockedBanner = document.getElementById("unlockedBanner");
   const downloadBtn = document.getElementById("downloadBtn");
   const paywallCard = document.getElementById("paywallCard");
@@ -172,12 +175,18 @@
 
     // Screenshot (loaded via apiFetch -> Blob so ngrok free tier never intercepts <img>)
     const shot = document.getElementById("resScreenshot");
-    apiFetch(`${s.screenshot_url}?t=${Date.now()}`)
-      .then((r) => (r.ok ? r.blob() : null))
-      .then((blob) => {
-        if (blob) shot.src = URL.createObjectURL(blob);
-      })
-      .catch(() => {});
+    if (data.is_sample) {
+      shot.src = s.screenshot_url || "/og-preview.png";
+      if (sampleNoticeBanner) sampleNoticeBanner.classList.remove("hidden");
+    } else {
+      if (sampleNoticeBanner) sampleNoticeBanner.classList.add("hidden");
+      apiFetch(`${s.screenshot_url}?t=${Date.now()}`)
+        .then((r) => (r.ok ? r.blob() : null))
+        .then((blob) => {
+          if (blob) shot.src = URL.createObjectURL(blob);
+        })
+        .catch(() => {});
+    }
 
     // Locked preview counts
     const lp = s.locked_preview || {};
@@ -307,7 +316,13 @@
   // Checkout button handlers
   document.querySelectorAll(".checkout-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      if (!activeScanId) return;
+      if (!activeScanId || activeScanId === "sample_demo") {
+        clearError();
+        showError("This is the anonymized sample preview — paste your live website URL above and click 'Run Free 30s Audit' to generate your own custom PDF & raw .har bundle.");
+        scanForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        urlInput.focus();
+        return;
+      }
       clearError();
       const plan = btn.getAttribute("data-plan") || "standard";
       trackEvent("checkout_click", `${plan}:${activeScanId}`);
@@ -362,9 +377,84 @@
     });
   });
 
-  // Handle return from Stripe / Demo unlock or deep link ?scan_id=...
+  const SAMPLE_REPORT_DATA = {
+    scan_id: "sample_demo",
+    is_sample: true,
+    paid: false,
+    provider: "gumroad",
+    free_summary: {
+      scan_id: "sample_demo",
+      root_url: "https://sample-dtc-store.example",
+      audited_url: "https://sample-dtc-store.example/products/bestseller (Anonymized Sample)",
+      profile: "ecommerce",
+      elapsed_sec: 18.4,
+      severity_score: 88,
+      risk_tier: "CRITICAL",
+      screenshot_url: "/og-preview.png",
+      metrics: {
+        cold_trackers_count: 4,
+        gpc_trackers_count: 4,
+        reject_button_found: true,
+        reject_button_label: "Reject All",
+        post_reject_trackers_count: 3,
+        cmp_detected: ["CookieYes"],
+        gtm_race_condition: true,
+        ada_widgets: ["accessiBe"],
+        unlabeled_buttons: 8,
+        images_missing_alt: 6,
+        blocked_ai_bots_count: 2,
+        total_findings: 7,
+      },
+      free_findings: [
+        {
+          pillar: "CIPA / PRIVACY",
+          severity: "CRITICAL",
+          title: "3 trackers kept firing AFTER clicking 'Reject All' + Hard Reload (Meta Pixel, Microsoft Clarity, TikTok)",
+          impact: "Cookie banner appears active to visitors, yet raw network HAR captures prove ad & session-replay payloads transmit post-decline — primary trigger in California CIPA §631 demand letters.",
+        },
+        {
+          pillar: "CMP RACE",
+          severity: "CRITICAL",
+          title: "Google Tag Manager (gtm.js) loads BEFORE CookieYes in <head> (Script #2 vs #9)",
+          impact: "All-Pages GTM triggers execute before Consent Mode v2 default-denied locks in, causing Cold Load and California Sec-GPC: 1 leaks.",
+        },
+      ],
+      locked_preview: {
+        locked_findings_count: 5,
+        raw_har_files_count: 3,
+        gtm_containers_inspected: 1,
+        ada_selector_rows: 14,
+      },
+    },
+  };
+
+  if (sampleBtn) {
+    sampleBtn.addEventListener("click", () => {
+      clearError();
+      trackEvent("sample_preview", "homepage_sample");
+      renderFreeSummary(SAMPLE_REPORT_DATA);
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  if (sampleScanOwnBtn) {
+    sampleScanOwnBtn.addEventListener("click", () => {
+      scanForm.scrollIntoView({ behavior: "smooth", block: "center" });
+      urlInput.focus();
+    });
+  }
+
+  // Handle return from Stripe / Demo unlock or deep link ?scan_id=... or ?url=...
   async function bootFromQuery() {
     const qs = new URLSearchParams(window.location.search);
+    const preUrl = qs.get("url");
+    if (preUrl) {
+      urlInput.value = preUrl;
+      if (qs.get("autostart") === "1") {
+        scanForm.dispatchEvent(new Event("submit", { cancelable: true }));
+        return;
+      }
+    }
     const scanId = qs.get("scan_id");
     if (!scanId) return;
 

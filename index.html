@@ -73,8 +73,11 @@
             </select>
             <button id="scanBtn" type="submit" class="btn btn-primary">Run Free 30s Audit</button>
           </div>
-          <div class="scan-sub">
-            Free instant risk score &amp; top smoking guns &middot; Full PDF + raw Chrome DevTools <code>.har</code> files unlocked once for <strong>$39</strong>.
+          <div class="scan-sub" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <span>Free instant risk score &amp; top smoking guns &middot; Full PDF + raw Chrome DevTools <code>.har</code> files unlocked once for <strong>$39</strong>.</span>
+            <button id="sampleBtn" type="button" class="btn" style="padding:6px 12px;font-size:13px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;">
+              &#128064; View Instant Sample Report
+            </button>
           </div>
           <div id="errorBox" class="error-box hidden"></div>
         </form>
@@ -99,6 +102,16 @@
 
         <!-- Results Area -->
         <section id="resultsSection" class="results-section hidden">
+          <!-- Sample Preview Notice -->
+          <div id="sampleNoticeBanner" class="unlocked-banner hidden" style="border-color:rgba(56,189,248,0.45);background:rgba(14,165,233,0.10);">
+            <div>
+              <span class="pill blue">INTERACTIVE SAMPLE PREVIEW &middot; ANONYMIZED 2026 CASE</span>
+              <h3>This is what a real TagProof 3-state forensic audit looks like</h3>
+              <p>Based on real leak patterns observed across 125 US Shopify &amp; clinic audits. Paste your own URL above to run a live 30-second headless Chromium scan.</p>
+            </div>
+            <button id="sampleScanOwnBtn" type="button" class="btn btn-primary">Scan Your Own Site Free &uarr;</button>
+          </div>
+
           <!-- Unlocked Banner (shown after payment) -->
           <div id="unlockedBanner" class="unlocked-banner hidden">
             <div>
