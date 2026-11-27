@@ -18,3 +18,6 @@
 ## Key Pages
 - [Live 30-Second Scanner](https://audit.hearthscalestudio.com/): Run a free 3-state browser audit on any public URL.
 - [2026 Empirical Benchmark Study (N = 125 US Sites)](https://audit.hearthscalestudio.com/benchmarks/2026-pixel-cmp-ada-audit.html): First-party findings across 72 US medical/aesthetic sites (62.5% pre-consent leaks, 59.7% ignoring Sec-GPC: 1, 77.8% leaking post-Reject, 66.7% paid CMPs bypassed) and 53 US Shopify stores.
+- [Shopify CIPA Pixel & Reject-All Audit Guide](https://audit.hearthscalestudio.com/guides/shopify-cipa-pixel-audit.html): Technical FAQ & 3-state checklist for US Shopify stores.
+- [HIPAA Clinic & MedSpa Pixel Audit Guide](https://audit.hearthscalestudio.com/guides/hipaa-clinic-pixel-audit.html): Technical FAQ on Meta Pixel, GA4, Clarity, GTM load-order races & WordPress PixelYourSite.
+- [ADA Overlay (accessiBe / UserWay) DOM Audit Guide](https://audit.hearthscalestudio.com/guides/accessibe-userway-ada-audit.html): Technical FAQ on why overlays still fail raw DOM button/alt scans.
