@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Test If Your Website Honors California Sec-GPC: 1 (Global Privacy Control) in 2026 — TagProof</title>
+  <meta name="description" content="How to simulate California Global Privacy Control (Sec-GPC: 1 header + navigator.globalPrivacyControl) in Chrome or Playwright HAR to verify CCPA/CPRA opt-out compliance." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/test-sec-gpc-header-website-compliance.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .code-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 13px; color: #e2e8f0; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I test if my website respects the California Sec-GPC: 1 header?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Send both the HTTP request header Sec-GPC: 1 and JavaScript property navigator.globalPrivacyControl === true in a clean browser context, then inspect the Network HAR trace for third-party ad/sale pixels (Meta Pixel, TikTok, Google Ads, Microsoft Clarity). You can test any URL free in 30 seconds at TagProof (audit.hearthscalestudio.com) or run our open-source Playwright script on GitHub."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many websites ignore Sec-GPC: 1 in real-world testing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In our 2026 headless Chromium HAR audit of 72 US medical and aesthetic websites, 59.7% (43 of 72) ignored California Sec-GPC: 1 and still transmitted third-party ad or session-replay beacons."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is sending Sec-GPC: 1 HTTP header alone enough to test Global Privacy Control?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Most client-side CMPs (OneTrust, CookieYes, Osano, Shopify Privacy) read navigator.globalPrivacyControl in JavaScript rather than server HTTP headers. A complete test must set both the Sec-GPC: 1 HTTP header and navigator.globalPrivacyControl = true."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">Privacy Engineering Guide &middot; California Global Privacy Control</div>
+    <h1>How to Test If Your Website Honors California <code>Sec-GPC: 1</code> (Global Privacy Control)</h1>
+    <p class="lead">
+      Under CCPA/CPRA enforcement, websites must honor browser-level Global Privacy Control signals automatically without forcing visitors to click a cookie banner. Yet in our 2026 audit of 72 US sites, <strong>59.7% ignored <code>Sec-GPC: 1</code></strong>.
+    </p>
+
+    <h2>Why Manual Chrome Tests Often Give False Results</h2>
+    <p>Most CMP scripts check <code>navigator.globalPrivacyControl === true</code> in JavaScript, while server-side edge workers inspect the HTTP header <code>Sec-GPC: 1</code>. Testing only one of the two — or testing in a browser profile with cached consent cookies — hides real leaks.</p>
+
+    <h2>Reproduce Locally with Playwright (Open Source)</h2>
+    <pre class="code-box"><code>context = browser.new_context(
+    extra_http_headers={"Sec-GPC": "1", "DNT": "1"},
+    record_har_path="gpc.har",
+)
+context.add_init_script(
+    "Object.defineProperty(navigator, 'globalPrivacyControl', { get: () =&gt; true });"
+)</code></pre>
+    <p>Full minimal reproduction script: <a href="https://github.com/tangyipeng/pixel-cmp-ada-benchmark-2026" target="_blank" rel="noopener">github.com/tangyipeng/pixel-cmp-ada-benchmark-2026</a>.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>What counts as a <code>Sec-GPC: 1</code> failure in a HAR capture?</h3>
+      <p>Any outbound ad-targeting, cross-context behavioral advertising, or third-party session replay request (<code>facebook.com/tr</code>, <code>analytics.tiktok.com</code>, <code>doubleclick.net</code>, <code>clarity.ms</code>) firing during a clean GPC session indicates the opt-out signal was not enforced.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How can I test my website without installing Playwright?</h3>
+      <p>Paste your URL into <a href="/">TagProof</a> to run Cold Load, California <code>Sec-GPC: 1</code>, and Reject All + Reload automatically in 30 seconds with zero signup.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Test your website's California <code>Sec-GPC: 1</code> response in 30 seconds</h3>
+      <p class="muted">Zero signup. Free instant score + live screenshot; optional $39/$79 one-time downloadable PDF &amp; raw <code>gpc.har</code> evidence.</p>
+      <a href="/" class="btn btn-primary">Run Free GPC HAR Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Zero PHI accessed. Not legal advice. &middot; <a href="/guides/shopify-cipa-pixel-audit.html">Shopify CIPA</a> &middot; <a href="/guides/cookieyes-meta-pixel-firing-before-consent.html">CookieYes Fix</a> &middot; <a href="/guides/onetrust-gtm-consent-mode-v2-firing-before-consent.html">OneTrust GTM Fix</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://api.audit.hearthscalestudio.com";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

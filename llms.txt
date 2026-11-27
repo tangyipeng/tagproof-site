@@ -23,3 +23,9 @@
 - [ADA Overlay (accessiBe / UserWay) DOM Audit Guide](https://audit.hearthscalestudio.com/guides/accessibe-userway-ada-audit.html): Technical FAQ on why overlays still fail raw DOM button/alt scans.
 - [Freshpaint vs One-Time Browser HAR Audit Comparison](https://audit.hearthscalestudio.com/compare/freshpaint-alternative.html): Objective comparison for small clinics & healthcare agencies.
 - [CookieYes vs Osano vs OneTrust vs Complianz Verification Study](https://audit.hearthscalestudio.com/compare/cmp-audit-comparison.html): Why 66.7% of paid CMP setups still leaked pixels in 2026 tests.
+- [CookieYes Meta Pixel Firing Before Consent Fix](https://audit.hearthscalestudio.com/guides/cookieyes-meta-pixel-firing-before-consent.html): Diagnosing and fixing GTM-before-CookieYes head load-order races.
+- [OneTrust + GTM Consent Mode v2 Firing Before Consent Fix](https://audit.hearthscalestudio.com/guides/onetrust-gtm-consent-mode-v2-firing-before-consent.html): Fixing OptanonActiveGroups and Consent Overview race conditions.
+- [Complianz + Google Site Kit GA4 Cookies Before Consent Fix](https://audit.hearthscalestudio.com/guides/complianz-site-kit-ga4-cookies-before-consent.html): Resolving WordPress JS deferral and WP Consent API timing races.
+- [WordPress PixelYourSite Hardcoded Granted Override Fix](https://audit.hearthscalestudio.com/guides/pixelyoursite-ignoring-cookie-banner-gpc.html): Stopping pysOptions from overriding paid cookie banners and Sec-GPC: 1.
+- [Shopify Customer Privacy API Clarity & TikTok Leak Guide](https://audit.hearthscalestudio.com/guides/shopify-customer-privacy-api-clarity-tiktok-leak.html): Catching theme.liquid session replay and pixel bypasses after Reject All.
+- [How to Test California Sec-GPC: 1 Global Privacy Control](https://audit.hearthscalestudio.com/guides/test-sec-gpc-header-website-compliance.html): Simulating Sec-GPC: 1 and navigator.globalPrivacyControl in Playwright HAR.

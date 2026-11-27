@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneTrust + GTM Consent Mode v2 Firing Before Consent? Fix the Head Race (2026) — TagProof</title>
+  <meta name="description" content="Diagnose why GA4, Meta Pixel, TikTok, or Clarity still fire before consent on OneTrust + Google Tag Manager setups, and verify fixes across Cold Load, Sec-GPC: 1, and Reject All." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/onetrust-gtm-consent-mode-v2-firing-before-consent.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .code-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 13px; color: #e2e8f0; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do tags still fire before consent when using OneTrust with Google Tag Manager?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When gtm.js loads before OneTrust's otSDKStub.js or OtAutoBlock.js in <head>, or when tags trigger on standard Container Loaded (gtm.js) instead of OneTrustGroupsUpdated with Consent Overview enabled, third-party pixels transmit before OptanonActiveGroups resolves."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does OneTrust sometimes keep firing analytics after clicking Reject All?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "OneTrust OptanonConsent updates require either reload-on-decline or Consent Mode v2 blocking triggers on every non-essential tag. If a tag relies only on an initial pageview trigger without checking C0002/C0004 groups or ad_storage consent, it continues firing after reload."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I audit OneTrust across Cold Load, California Sec-GPC: 1, and Reject All?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use TagProof (audit.hearthscalestudio.com) to run a 30-second headless Chromium audit that checks script load order (GTM vs cdn.cookielaw.org), captures cold.har, gpc.har, and reject.har, and verifies whether third-party beacons fire after opt-out."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">Troubleshooting Guide &middot; OneTrust &amp; GTM Consent Mode v2</div>
+    <h1>OneTrust + GTM Consent Mode v2 Firing Before Consent? Fix the <code>&lt;head&gt;</code> Race Condition</h1>
+    <p class="lead">
+      Paying enterprise pricing for OneTrust does not prevent CIPA or HIPAA pixel leaks if <code>gtm.js</code> beats <code>cdn.cookielaw.org</code> in the browser execution queue. In our 2026 audit of 125 live US sites, 66.7% of paid CMP setups still leaked pixels in real browser HAR captures.
+    </p>
+
+    <h2>4 Engineering Checkpoints for OneTrust + GTM</h2>
+    <ul>
+      <li><strong>Checkpoint 1 — Script index order</strong>: Confirm <code>OtAutoBlock.js</code> and <code>otSDKStub.js</code> load strictly <em>before</em> <code>googletagmanager.com/gtm.js</code> in raw HTML source.</li>
+      <li><strong>Checkpoint 2 — Default-denied stub</strong>: Push <code>gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', wait_for_update: 500 })</code> before GTM initializes.</li>
+      <li><strong>Checkpoint 3 — Enable GTM Consent Overview</strong>: Ensure every non-Google tag (Meta Pixel, TikTok, Microsoft Clarity, Hotjar, LinkedIn) explicitly requires <code>ad_storage</code> or <code>analytics_storage</code> under Additional Consent Checks instead of <code>Not set</code>.</li>
+      <li><strong>Checkpoint 4 — Test California <code>Sec-GPC: 1</code></strong>: Verify OneTrust's US/California geolocation rule suppresses <code>C0004</code> (Targeting Cookies) immediately when the browser sends <code>Sec-GPC: 1</code> without requiring a banner click.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Why does OneTrust look green in its own scanner while Chrome DevTools shows leaks?</h3>
+      <p>Static cookie-table scanners often miss dynamically injected GTM tags, post-Reject reload leaks, and California <code>Sec-GPC: 1</code> header bypasses. Only 3-state browser HAR captures show what actually leaves the visitor's browser.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How fast can I verify our OneTrust + GTM fix?</h3>
+      <p>Paste any public URL into <a href="/">TagProof</a> for a free 30-second 3-state Chromium scan (Cold Load, <code>Sec-GPC: 1</code>, Reject All + Reload). Downloadable PDF + raw <code>.har</code> files + custom GTM Consent Mode v2 starter JSON are available one-time ($39/$79) with zero subscriptions.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Verify your OneTrust + GTM load order in 30 seconds</h3>
+      <p class="muted">Free instant risk score, live screenshot, and top verified network leaks — no signup required.</p>
+      <a href="/" class="btn btn-primary">Run Free OneTrust HAR Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Zero PHI accessed. Not legal advice. &middot; <a href="/guides/cookieyes-meta-pixel-firing-before-consent.html">CookieYes Fix</a> &middot; <a href="/guides/complianz-site-kit-ga4-cookies-before-consent.html">Complianz + Site Kit</a> &middot; <a href="/compare/cmp-audit-comparison.html">2026 CMP Study</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://api.audit.hearthscalestudio.com";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

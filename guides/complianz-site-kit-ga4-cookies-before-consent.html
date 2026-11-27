@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complianz + Google Site Kit Setting GA4 Cookies Before Consent? Fix the Race (2026) — TagProof</title>
+  <meta name="description" content="Why WordPress sites using Complianz GDPR and Google Site Kit still send GA4 g/collect beacons or set _ga cookies before consent, and how to test and fix the WP Consent API timing race." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/complianz-site-kit-ga4-cookies-before-consent.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does Google Site Kit still fire GA4 before consent when Complianz is enabled?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On WordPress, caching/minification plugins (WP Rocket, LiteSpeed, Autoptimize) frequently defer Complianz's complianz.min.js while Site Kit's inline gtag.js snippet executes immediately in <head>, firing the initial page_view before the WP Consent API or Complianz pushes default denied."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Complianz allow GA4 by default for US visitors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under Complianz US opt-out presets, analytics scripts are often categorized as opt-out rather than opt-in, meaning GA4 fires on Cold Load and may ignore California Sec-GPC: 1 unless US opt-out and Global Privacy Control rules are explicitly enforced and verified in browser network traffic."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I verify that Complianz blocks GA4 and marketing pixels on WordPress?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run a 3-state browser HAR test (Cold Load, Sec-GPC: 1, and Reject All + Reload) using Chrome DevTools or automated 30-second verification at TagProof (audit.hearthscalestudio.com)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">WordPress Troubleshooting &middot; Complianz &amp; Google Site Kit</div>
+    <h1>Complianz + Google Site Kit Firing GA4 Before Consent? Fix the Timing Race</h1>
+    <p class="lead">
+      A recurring WordPress headache: you installed Complianz GDPR/CCPA, enabled WP Consent API, and configured Google Site Kit — yet Chrome DevTools still shows <code>google-analytics.com/g/collect</code> firing on first load or after clicking Reject All.
+    </p>
+
+    <h2>Why Complianz + Site Kit Race in Production</h2>
+    <ol>
+      <li><strong>JS deferral / optimization plugins</strong>: WP Rocket, LiteSpeed Cache, Cloudflare Rocket Loader, and Perfmatters often delay or defer <code>complianz-gdpr</code> scripts, letting Site Kit's inline <code>gtag('config', 'G-...')</code> execute first.</li>
+      <li><strong>US opt-out vs opt-in defaults</strong>: For US visitors (including clinics subject to HIPAA or California CIPA scrutiny), Complianz's default US opt-out mode allows analytics on cold load unless tightened — and frequently ignores <code>Sec-GPC: 1</code>.</li>
+      <li><strong>Duplicate GA4 / GTM snippets</strong>: Many WordPress sites run Site Kit <em>and</em> a secondary GTM or PixelYourSite plugin that fires its own <code>g/collect</code> beacon outside Complianz's script center.</li>
+    </ol>
+
+    <h2>4-Step Fix Checklist</h2>
+    <ul>
+      <li>Exclude <code>complianz-gdpr</code> and <code>wp-consent-api</code> from JS defer, delay, and minify rules in your caching plugin.</li>
+      <li>Verify in View Source that Complianz's Consent Mode default-denied snippet renders strictly above Site Kit's <code>gtag/js</code> tag.</li>
+      <li>Disable redundant GA4 / Meta tags in Elementor Custom Code, HFCM, or PixelYourSite so only one consent-gated pipeline exists.</li>
+      <li>Re-test your live URL across Cold Load, California <code>Sec-GPC: 1</code>, and Reject All + Reload in an incognito browser.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Why does the consent update arrive AFTER the first GA4 <code>page_view</code>?</h3>
+      <p>Because Site Kit's inline <code>gtag('config')</code> runs synchronously while Complianz's consent state script is deferred or loaded later in the DOM. Moving the default-denied stub above Site Kit and excluding Complianz from JS delay fixes the race.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I verify my WordPress clinic or business site is clean?</h3>
+      <p>Run a free 30-second 3-state browser scan at <a href="/">TagProof</a> to inspect Cold Load, <code>Sec-GPC: 1</code>, Reject All + Reload, and WordPress plugin leaks with zero signup.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Test your WordPress Complianz setup in 30 seconds</h3>
+      <p class="muted">Checks GA4, Meta Pixel, Clarity, Complianz load order, and WordPress PixelYourSite leaks automatically.</p>
+      <a href="/" class="btn btn-primary">Run Free WordPress HAR Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Zero PHI accessed. Not legal advice. &middot; <a href="/guides/pixelyoursite-ignoring-cookie-banner-gpc.html">PixelYourSite Fix</a> &middot; <a href="/guides/hipaa-clinic-pixel-audit.html">HIPAA Clinic Guide</a> &middot; <a href="/compare/cmp-audit-comparison.html">2026 CMP Study</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://api.audit.hearthscalestudio.com";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

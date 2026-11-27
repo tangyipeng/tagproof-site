@@ -42,4 +42,40 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://audit.hearthscalestudio.com/guides/cookieyes-meta-pixel-firing-before-consent.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://audit.hearthscalestudio.com/guides/onetrust-gtm-consent-mode-v2-firing-before-consent.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://audit.hearthscalestudio.com/guides/complianz-site-kit-ga4-cookies-before-consent.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://audit.hearthscalestudio.com/guides/pixelyoursite-ignoring-cookie-banner-gpc.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://audit.hearthscalestudio.com/guides/shopify-customer-privacy-api-clarity-tiktok-leak.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://audit.hearthscalestudio.com/guides/test-sec-gpc-header-website-compliance.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

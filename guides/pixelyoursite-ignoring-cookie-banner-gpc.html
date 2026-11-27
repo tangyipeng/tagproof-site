@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordPress PixelYourSite Ignoring Cookie Banner &amp; GPC? Hardcoded "granted" Fix (2026) — TagProof</title>
+  <meta name="description" content="Why WordPress PixelYourSite overrides CookieYes, Complianz, and OneTrust with hardcoded ad_storage: 'granted', causing Meta Pixel and GA4 leaks under HIPAA and CIPA." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/pixelyoursite-ignoring-cookie-banner-gpc.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why does WordPress PixelYourSite keep firing Meta Pixel even after Reject All?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In default configurations, PixelYourSite injects inline Consent Mode parameters with ad_storage and analytics_storage hardcoded to 'granted' (pysOptions), overriding CookieYes, Complianz, or Cookiebot unless explicit CMP integration is enabled and default consent is flipped to denied."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How common is the PixelYourSite hardcoded granted bug in US clinics?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In our 2026 empirical audit of 72 live US medical and aesthetic websites, 66.7% (6 of 9) of sites running paid CMPs still leaked tracking pixels, and 2 of those 6 broken CMP setups were directly caused by WordPress PixelYourSite hardcoding consent to granted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I check if PixelYourSite is leaking pixels on my WordPress site?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Inspect page source for pysOptions or run a free 30-second 3-state headless Chromium audit at TagProof (audit.hearthscalestudio.com), which automatically flags hardcoded PixelYourSite granted overrides and captures Cold Load, Sec-GPC: 1, and Reject All HAR evidence."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">WordPress Privacy Forensics &middot; PixelYourSite</div>
+    <h1>WordPress <code>PixelYourSite</code> Ignoring Your Cookie Banner? Catch &amp; Fix Hardcoded <code>granted</code></h1>
+    <p class="lead">
+      In our 2026 audit of 72 US clinic and medspa websites, one of the sneakiest privacy leaks came from WordPress sites paying for a cookie banner while <strong>PixelYourSite</strong> silently hardcoded <code>ad_storage: 'granted'</code> inside <code>pysOptions</code>.
+    </p>
+
+    <h2>How the Bug Breaks Paid CMPs</h2>
+    <ul>
+      <li><strong>Inline <code>granted</code> override</strong>: PixelYourSite prints a configuration block directly into the HTML document setting Google Consent Mode flags to <code>granted</code> on initial load, before or over your CMP's denied state.</li>
+      <li><strong>Direct <code>fbq()</code> firing</strong>: Because PixelYourSite manages Meta Pixel, TikTok, and GA4 inside its own JS bundle rather than GTM, blocking GTM alone does nothing.</li>
+      <li><strong>Silent <code>Sec-GPC: 1</code> failure</strong>: Unless tied to a GPC-aware CMP bridge, PixelYourSite transmits full pageview and event payloads to Meta and Google even when California users send <code>Sec-GPC: 1</code>.</li>
+    </ul>
+
+    <h2>How to Fix It</h2>
+    <ol>
+      <li>In WordPress Admin &rarr; <strong>PixelYourSite &rarr; Consent</strong>, enable integration with your exact CMP (CookieYes, Complianz, Cookiebot, Real Cookie Banner, or WP Consent API) and switch default consent parameters from <code>granted</code> to <code>denied</code>.</li>
+      <li>Better for US clinics &amp; regulated sites: remove PixelYourSite entirely on booking/intake pages and route all non-essential tags through a single GTM Consent Mode v2 container.</li>
+      <li>Verify in an incognito browser across Cold Load, California <code>Sec-GPC: 1</code>, and Reject All + Reload.</li>
+    </ol>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>How do I know if PixelYourSite is hardcoding <code>granted</code> on my site?</h3>
+      <p>View page source and search for <code>pysOptions</code> or <code>ad_storage</code>, or run a free 30-second scan on <a href="/">TagProof</a> — our scanner specifically parses PixelYourSite's rendered HTML state alongside live 3-state HAR captures.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Scan your WordPress site for PixelYourSite leaks (30s, free)</h3>
+      <p class="muted">Zero signup. Checks Cold Load, CA <code>Sec-GPC: 1</code>, Reject All + Reload, and hardcoded <code>granted</code> overrides.</p>
+      <a href="/" class="btn btn-primary">Run Free WordPress Pixel Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Zero PHI accessed. Not legal advice. &middot; <a href="/guides/complianz-site-kit-ga4-cookies-before-consent.html">Complianz + Site Kit</a> &middot; <a href="/guides/hipaa-clinic-pixel-audit.html">HIPAA Clinic Guide</a> &middot; <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">125-Site Benchmark</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://api.audit.hearthscalestudio.com";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>
