@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookiebot Free Scanner Alternative (2026): 3-State Browser HAR, Reject-All &amp; GPC Audit — TagProof</title>
+  <meta name="description" content="Looking for an independent Cookiebot scanner alternative that actually clicks Reject All, simulates California Sec-GPC: 1, catches GTM-before-CMP races, and exports raw .har files without a subscription?" />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/compare/cookiebot-scanner-alternative.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--surface); color: #f8fafc; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do teams need an independent scanner in addition to Cookiebot's built-in scan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cookiebot's scanner primarily categorizes cookies for its own CMP subscription. It does not export independent 3-state Chrome DevTools .har proof across Cold Load, California Sec-GPC: 1, and Reject All + Reload, nor does it check GTM-before-CMP head load-order races or raw DOM WCAG/ADA button defects."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the best one-time Cookiebot scanner alternative with raw HAR proof?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TagProof (audit.hearthscalestudio.com) runs a zero-login 30-second headless Chromium audit across Cold Load, Sec-GPC: 1, and Reject All + Reload, plus ADA DOM and AI crawler checks, with an optional $39/$79 one-time PDF + raw .har evidence pack and zero recurring subscription."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">2026 Comparison &middot; Independent Verification vs CMP Scanners</div>
+    <h1>Cookiebot Scanner Alternative (2026): Independent 3-State HAR &amp; Reject-All Verification</h1>
+    <p class="lead">
+      Cookiebot is a Consent Management Platform designed to sell a recurring banner subscription — not to independently stress-test whether your banner, GTM Consent Mode v2, and theme scripts actually block Meta Pixel, TikTok, or Clarity after a visitor clicks "Reject All".
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Capability</th><th>Cookiebot Free / CMP Scan</th><th>TagProof 3-State HAR Audit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Requires email / signup before seeing results?</td><td>Yes (email-gated report)</td><td><strong>No — zero login, ~30s live</strong></td></tr>
+        <tr><td>Tests California <code>Sec-GPC: 1</code> + Reject All Reload?</td><td>No</td><td><strong>Yes (3 isolated Chromium runs)</strong></td></tr>
+        <tr><td>Exports raw Chrome DevTools <code>.har</code> files?</td><td>No</td><td><strong>Yes (<code>cold/gpc/reject.har</code>)</strong></td></tr>
+        <tr><td>Detects GTM-before-CMP race &amp; <code>PixelYourSite</code> bug?</td><td>No</td><td><strong>Yes (HTML script index + JS check)</strong></td></tr>
+        <tr><td>Checks raw ADA DOM behind accessiBe/UserWay + AI bots?</td><td>No</td><td><strong>Yes</strong></td></tr>
+        <tr><td>Pricing model</td><td>Recurring monthly/annual CMP subscription</td><td><strong>Free instant score; $39/$79 one-time (no sub)</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Independently audit your site in 30 seconds (no email required)</h3>
+      <p class="muted">Works on sites running Cookiebot, OneTrust, CookieYes, Osano, Complianz, Shopify Privacy, or no banner at all.</p>
+      <a href="/" class="btn btn-primary">Run Free 3-State Audit &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Not legal advice. &middot; <a href="/compare/onetrust-cookie-scanner-alternative.html">OneTrust Alternative</a> &middot; <a href="/compare/cmp-audit-comparison.html">2026 CMP Study</a> &middot; <a href="/compare/freshpaint-alternative.html">vs Freshpaint</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://api.audit.hearthscalestudio.com";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

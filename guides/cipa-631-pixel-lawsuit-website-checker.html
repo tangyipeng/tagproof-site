@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIPA §631 Pixel Lawsuit Website Checker (2026): Test Meta, TikTok &amp; Clarity Leaks — TagProof</title>
+  <meta name="description" content="Check in 30 seconds whether your website exposes California CIPA §631 wiretapping signals via Meta Pixel, TikTok Pixel, or Microsoft Clarity on Cold Load, Sec-GPC: 1, or Reject All." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/cipa-631-pixel-lawsuit-website-checker.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do automated plaintiff scanners check a website for California CIPA §631 pixel exposure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "They run headless Chromium on public landing, product, search, or contact pages and capture browser network HAR traces on Cold Load, with California Sec-GPC: 1 enabled, and after clicking Reject All — flagging outbound beacons to Meta Pixel (facebook.com/tr), TikTok Pixel (analytics.tiktok.com), session replay (clarity.ms, hotjar.com), and third-party chat widgets."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I test my own website for CIPA pixel leaks without paying a law firm or enterprise vendor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. TagProof (audit.hearthscalestudio.com) runs the same 3-state headless Chromium HAR audit (Cold Load, Sec-GPC: 1, Reject All + Reload) free in 30 seconds with zero login required, and offers an optional $39 one-time downloadable PDF and raw Chrome DevTools .har evidence pack for your developer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does having CookieYes, OneTrust, or Shopify's cookie banner protect against CIPA demand letters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only if verified in real network traffic. In our 2026 audit of 125 live US clinics and Shopify stores, 66.7% of paid CMP setups still leaked pixels on Cold Load and 77.8% of Reject All buttons still transmitted trackers after reload due to GTM-before-CMP head races or hardcoded theme snippets."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">2026 Technical Self-Check &middot; CIPA §631 &amp; Pixel Wiretapping Exposure</div>
+    <h1>CIPA §631 Pixel Lawsuit Website Checker: How to Verify Your Site Before a Demand Letter Arrives</h1>
+    <p class="lead">
+      US e-commerce brands, SaaS sites, and healthcare clinics routinely receive California Invasion of Privacy Act (CIPA §631) demand letters alleging that Meta Pixel, TikTok Pixel, Microsoft Clarity, or third-party chat widgets intercepted visitor interactions before consent. Here is how to run the exact 3-state browser check yourself in 30 seconds.
+    </p>
+
+    <h2>What Technical Evidence Actually Matters</h2>
+    <ul>
+      <li><strong>Cold Load network trace (<code>cold.har</code>)</strong>: Do <code>facebook.com/tr</code>, <code>analytics.tiktok.com</code>, <code>clarity.ms</code>, or chat beacons fire before any banner click?</li>
+      <li><strong>California Global Privacy Control (<code>gpc.har</code>)</strong>: When a California browser sends <code>Sec-GPC: 1</code> and <code>navigator.globalPrivacyControl === true</code>, are ad and session-replay scripts suppressed automatically?</li>
+      <li><strong>Post-Reject Reload trace (<code>reject.har</code>)</strong>: After clicking "Reject All" / "Decline" and reloading, do zero tracking beacons leave the browser?</li>
+      <li><strong><code>&lt;head&gt;</code> load-order inspection</strong>: Does <code>gtm.js</code> load earlier in HTML than your CMP, creating a millisecond pre-consent race?</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>What if we already received a CIPA pixel letter and want to verify our developer's fix?</h3>
+      <p>Run a before-and-after 3-state audit at <a href="/">TagProof</a> and archive the timestamped PDF plus raw <code>cold.har</code>, <code>gpc.har</code>, and <code>reject.har</code> files so your developer or counsel can verify zero leaks directly inside Chrome DevTools.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this legal advice?</h3>
+      <p>No. TagProof provides deterministic technical observation of publicly accessible browser network requests and DOM elements only. Consult qualified privacy counsel for legal determinations.</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Run a free 30-second 3-state CIPA pixel check now</h3>
+      <p class="muted">Zero signup. Instant risk score, live screenshot &amp; top verified leaks — full PDF + raw <code>.har</code> bundle optional one-time $39.</p>
+      <a href="/" class="btn btn-primary">Check Your Website Free &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Not legal advice. &middot; <a href="/guides/shopify-cipa-pixel-audit.html">Shopify CIPA Guide</a> &middot; <a href="/guides/test-sec-gpc-header-website-compliance.html">Test Sec-GPC: 1</a> &middot; <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">125-Site Benchmark</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://api.audit.hearthscalestudio.com";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

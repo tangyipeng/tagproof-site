@@ -17,13 +17,15 @@
 
   function trackEvent(eventName, meta = "") {
     try {
+      const qsRef = new URLSearchParams(window.location.search).get("ref");
+      const effRef = document.referrer || (qsRef ? `ref:${qsRef}` : "");
       apiFetch("/api/event", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           event: eventName,
           page: `${window.location.hostname}${window.location.pathname}`,
-          referrer: document.referrer || "",
+          referrer: effRef,
           meta: String(meta || "").slice(0, 180),
         }),
         keepalive: true,

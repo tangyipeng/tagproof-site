@@ -29,3 +29,8 @@
 - [WordPress PixelYourSite Hardcoded Granted Override Fix](https://audit.hearthscalestudio.com/guides/pixelyoursite-ignoring-cookie-banner-gpc.html): Stopping pysOptions from overriding paid cookie banners and Sec-GPC: 1.
 - [Shopify Customer Privacy API Clarity & TikTok Leak Guide](https://audit.hearthscalestudio.com/guides/shopify-customer-privacy-api-clarity-tiktok-leak.html): Catching theme.liquid session replay and pixel bypasses after Reject All.
 - [How to Test California Sec-GPC: 1 Global Privacy Control](https://audit.hearthscalestudio.com/guides/test-sec-gpc-header-website-compliance.html): Simulating Sec-GPC: 1 and navigator.globalPrivacyControl in Playwright HAR.
+- [CIPA §631 Pixel Lawsuit Website Checker](https://audit.hearthscalestudio.com/guides/cipa-631-pixel-lawsuit-website-checker.html): 30-second self-check for Meta, TikTok & Clarity wiretapping exposure.
+- [Cookiebot Free Scanner Alternative](https://audit.hearthscalestudio.com/compare/cookiebot-scanner-alternative.html): Independent 3-state HAR, Reject-All, and Sec-GPC: 1 audit without recurring subscriptions.
+- [OneTrust Cookie Scanner Alternative](https://audit.hearthscalestudio.com/compare/onetrust-cookie-scanner-alternative.html): Self-serve 30-second HAR verification without enterprise sales calls.
+- [Shopify Meta Pixel Duplicate PageView / AddToCart Checker](https://audit.hearthscalestudio.com/guides/shopify-meta-pixel-duplicate-events-checker.html): Catching theme.liquid vs Shopify Web Pixel duplicate hits and pre-consent leaks.
+- [HIPAA Website Tracking Pixel Audit Checklist (2026)](https://audit.hearthscalestudio.com/guides/hipaa-website-pixel-audit-checklist-2026.html): 7-point clinic & medspa technical verification checklist.

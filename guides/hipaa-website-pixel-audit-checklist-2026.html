@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIPAA Website Tracking Pixel Audit Checklist (2026): Booking, Intake &amp; MedSpa Pages — TagProof</title>
+  <meta name="description" content="Complete 2026 technical checklist for auditing US healthcare, dental, and medspa websites for Meta Pixel, GA4, Microsoft Clarity, CallRail, and broken CMP leaks on booking pages." />
+  <link rel="canonical" href="https://audit.hearthscalestudio.com/guides/hipaa-website-pixel-audit-checklist-2026.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .article { max-width: 820px; margin: 42px auto 64px; }
+    .article h1 { font-size: clamp(26px, 3.8vw, 38px); }
+    .article h2 { font-size: 20px; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .article p, .article li { color: #cbd5e1; font-size: 15px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 16px; color: #f8fafc; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which pages on a clinic or medspa website must be audited for tracking pixels under HIPAA?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Prioritize appointment booking pages (/book, /schedule, /request-appointment), new-patient intake forms, condition/treatment service pages, patient portal login pages, and contact forms where visitor URLs, IP addresses, and form actions could transmit to Meta, Google, Clarity, Hotjar, or chat vendors without a BAA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What percentage of US clinic websites leaked tracking pixels in 2026 audits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In an anonymized 2026 headless Chromium HAR audit of 72 live US medical, dental, and medspa websites, 62.5% (45 of 72) fired third-party trackers before consent, 59.7% ignored Sec-GPC: 1, and 66.7% (6 of 9) of sites running paid cookie banners still leaked pixels."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span><span class="brand-name">TagProof</span><span class="brand-tag">HAR FORENSICS</span></a>
+      <nav class="nav">
+        <a href="/">Run Free 30s Audit</a>
+        <a href="/benchmarks/2026-pixel-cmp-ada-audit.html">2026 Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container article">
+    <div class="eyebrow">2026 Healthcare Technical Checklist &middot; Clinics, Dental &amp; MedSpas</div>
+    <h1>HIPAA Website Tracking Pixel Audit Checklist (2026)</h1>
+    <p class="lead">
+      Use this 7-point technical audit checklist to verify that appointment booking, patient intake, and treatment pages do not silently transmit visitor telemetry to ad networks or session replay vendors without a Business Associate Agreement (BAA).
+    </p>
+
+    <h2>The 7-Point Clinic Technical Audit Checklist</h2>
+    <ol>
+      <li><strong>Test booking &amp; intake URLs directly</strong> — not just the homepage.</li>
+      <li><strong>Capture Cold Load HAR (<code>cold.har</code>)</strong> and filter for <code>facebook.com/tr</code>, <code>g/collect</code>, <code>clarity.ms</code>, <code>hotjar</code>, <code>fullstory</code>, <code>tiktok</code>, and third-party chat/call-tracking widgets.</li>
+      <li><strong>Simulate California <code>Sec-GPC: 1</code> (<code>gpc.har</code>)</strong> with both HTTP header and <code>navigator.globalPrivacyControl = true</code>.</li>
+      <li><strong>Click "Reject All" + Hard Reload (<code>reject.har</code>)</strong> — in our 2026 audit, 77.8% of tested banners still leaked after reload.</li>
+      <li><strong>Audit <code>&lt;head&gt;</code> script order</strong>: verify <code>gtm.js</code> never loads above CookieYes, OneTrust, Osano, or Complianz.</li>
+      <li><strong>Inspect WordPress plugins</strong>: check View Source for <code>pysOptions</code> (<code>PixelYourSite</code> hardcoded <code>granted</code>) and caching plugins deferring your CMP.</li>
+      <li><strong>Archive timestamped PDF + raw <code>.har</code> files</strong> after remediation as technical verification documentation.</li>
+    </ol>
+
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">Run this entire 7-point clinic audit automatically in 30 seconds</h3>
+      <p class="muted">Zero signup. Zero PHI accessed (public browser inspection only). Free instant score; optional $39/$79 one-time PDF + raw <code>.har</code> pack.</p>
+      <a href="/" class="btn btn-primary">Audit Clinic Booking Page Free &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Automated public browser observation only. Zero PHI accessed. Not legal advice. &middot; <a href="/guides/hipaa-clinic-pixel-audit.html">HIPAA Clinic Guide</a> &middot; <a href="/compare/freshpaint-alternative.html">vs Freshpaint</a> &middot; <a href="/guides/pixelyoursite-ignoring-cookie-banner-gpc.html">PixelYourSite Fix</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "";
+      var base = isLocal ? "" : "https://api.audit.hearthscalestudio.com";
+      fetch(base + "/api/event", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "page_view", page: location.hostname + location.pathname, referrer: document.referrer || "" }), keepalive: true }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>
