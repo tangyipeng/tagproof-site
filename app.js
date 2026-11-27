@@ -2,7 +2,7 @@
   // Automatically point to your tunnel/API origin when hosted on GitHub Pages;
   // use same-origin ("") when running locally on 127.0.0.1 / localhost.
   const host = window.location.hostname;
-  const PROD_API_BASE = "https://unwoven-pretender-tidal.ngrok-free.dev";
+  const PROD_API_BASE = "https://api.audit.hearthscalestudio.com";
   const isLocal = host === "127.0.0.1" || host === "localhost" || host === "";
   const API_BASE = isLocal ? "" : PROD_API_BASE;
 
